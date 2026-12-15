@@ -65,8 +65,10 @@
   .copy{font-size:11.5px;color:#9fb0ba}
   .copy a{color:#9fb0ba}
 </style>
-<!-- Cloaker: suspected bots (Meta crawlers / review automation) go to /safe.html.
-     Runs BEFORE the MELO script: no click is registered and no redirect happens for bots. -->
+<!-- Cloaker + campaign gate: only campaign traffic (utm_*/fbclid in the URL, or a
+     returning visitor with a stored MELO origin) sees the presell. Suspected bots
+     (Meta crawlers / review automation) and visits without campaign parameters go
+     to /safe.html. Runs BEFORE the MELO script: no click is registered for them. -->
 <script>
 (function(){
   try{
@@ -76,9 +78,24 @@
     if (!navigator.plugins || navigator.plugins.length === 0) { score += 2; why.push('plugins0'); }
     if (!navigator.language && !(navigator.languages && navigator.languages.length)) { score += 2; why.push('lang'); }
     if (/mobile|android|iphone|ipad/.test(ua) && !('ontouchstart' in window) && navigator.maxTouchPoints === 0) { score += 2; why.push('touch'); }
-    if (score >= 5) {
+
+    // Campaign origin: UTMs/fbclid on this visit, or MELO origin saved from a previous campaign visit (7 days).
+    function hasCampaign(){
+      try{
+        var q = new URLSearchParams(location.search);
+        if (q.get('fbclid')) return true;
+        var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+        for (var i = 0; i < keys.length; i++) { if (q.get(keys[i])) return true; }
+        var v = JSON.parse(localStorage.getItem('melo_utm') || 'null');
+        if (v && v.cid && v.t > Date.now() - 7 * 864e5) return true;
+      } catch (e) {}
+      return false;
+    }
+    var campaign = hasCampaign();
+
+    if (score >= 5 || !campaign) {
       try {
-        var b = JSON.stringify({ u: location.href, ua: navigator.userAgent, score: score, why: why.join(',') });
+        var b = JSON.stringify({ u: location.href, ua: navigator.userAgent, score: score, why: why.join(',') + (campaign ? '' : ',nocampaign') });
         if (navigator.sendBeacon) navigator.sendBeacon('https://app.melo00.online/api/tracking/cloak-block', b);
       } catch (e) {}
       document.documentElement.style.visibility = 'hidden';
