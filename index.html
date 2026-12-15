@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Acesso</title>
+<title>Access</title>
 <style>
   :root{
     --accent:#00aff0;
@@ -74,24 +74,24 @@
 
     <div class="avatar-wrap"><div class="avatar" id="avatar"></div></div>
 
-    <div class="name" id="name">Nome do Perfil</div>
-    <p class="tag" id="tag">🔥 descubra oque tem do outro lado 🔥</p>
+    <div class="name" id="name">Profile Name</div>
+    <p class="tag" id="tag">🔥 discover what's on the other side 🔥</p>
 
-    <button class="btn" id="btnAcess">Acesse Agora!</button>
+    <button class="btn" id="btnAcess">Access Now!</button>
 
     <div class="foot-links">
-      <a href="#" id="linkPoliticas">Políticas</a><span class="dot">•</span>
+      <a href="#" id="linkPoliticas">Policies</a><span class="dot">•</span>
       <a href="#" id="linkTerms">Terms</a><span class="dot">•</span>
       <a href="#" id="linkReport">Report</a>
     </div>
-    <div class="copy" id="copy">© 2026 Todos os direitos reservados.</div>
+    <div class="copy" id="copy">© 2026 All rights reserved.</div>
   </div>
 
 <script>
   var CONFIG = {
-    avatarImage: "avatar.jpg",   // URL da foto de perfil
-    name: "Dri Lemos", // Nome exibido
-    tag: "",           // Texto abaixo do nome (deixe vazio para manter o atual)
+    avatarImage: "avatar.jpg",   // Profile photo URL
+    name: "Dri Lemos", // Display name
+    tag: "",           // Text below the name (leave empty to keep the current one)
     redirectUrl: "https://onlyfdrilemos.vercel.app/",
     policiesUrl: "",
     termsUrl: "",
@@ -104,7 +104,7 @@
 
   document.getElementById("btnAcess").addEventListener("click", function(){
     var u = CONFIG.redirectUrl;
-    // MELO: repassa UTMs + código do clique para o destino
+    // MELO: pass UTMs + click code to the destination
     window.location.href = (window.MELO_UTM && MELO_UTM.link) ? MELO_UTM.link(u) : u;
   });
   if (CONFIG.policiesUrl) document.getElementById("linkPoliticas").href = CONFIG.policiesUrl;
