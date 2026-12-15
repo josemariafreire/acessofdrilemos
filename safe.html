@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhotoFeed — Moments</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,sans-serif;background:#f5f6f7;color:#1a1a1a}
+.bar{height:56px;background:#fff;border-bottom:1px solid #e5e8eb;display:flex;align-items:center;padding:0 16px;gap:10px;position:sticky;top:0;z-index:5}
+.logo{font-size:20px;font-weight:800;color:#00aff0}.logo b{color:#313131}
+.search{margin-left:auto;flex:1;max-width:210px;background:#f0f2f5;border-radius:18px;padding:8px 13px;font-size:13px;color:#8a96a3}
+.wrap{max-width:480px;margin:0 auto;padding:16px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 0 14px}
+.st{text-align:center;font-size:11px;color:#4a5560;flex:none}
+.circ{width:58px;height:58px;border-radius:50%;margin:0 auto 6px;background:linear-gradient(135deg,#f0d3c2,#c99a82);border:2px solid #fff;box-shadow:0 0 0 1px #e5e8eb}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{aspect-ratio:1;border-radius:12px;background:#eceef0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile svg{width:34px;height:34px;color:#c4ccd2}
+.tile i{position:absolute;left:8px;bottom:7px;font-size:11px;font-style:normal;color:#8a96a3;display:inline-flex;align-items:center;gap:3px}
+.tile i svg{width:12px;height:12px}
+.cta{margin:24px 0 10px;background:#fff;border:1px solid #e5e8eb;border-radius:16px;padding:20px 16px;text-align:center}
+.cta p{font-size:15px;font-weight:600;margin-bottom:6px}
+.cta span{display:block;font-size:13px;color:#8a96a3;margin-bottom:16px}
+.btn{display:block;background:#00aff0;color:#fff;border-radius:24px;padding:14px;font-size:14px;font-weight:700;text-decoration:none}
+.foot{text-align:center;color:#9aa5af;font-size:11.5px;padding:16px 0 30px}
+</style></head><body>
+<header class="bar"><div class="logo">Photo<b>Feed</b></div><div class="search">Search photos…</div></header>
+<div class="wrap">
+<div class="stories">
+<div class="st"><div class="circ"></div>bella</div><div class="st"><div class="circ"></div>maya</div><div class="st"><div class="circ"></div>sofia</div><div class="st"><div class="circ"></div>lena</div><div class="st"><div class="circ"></div>aria</div><div class="st"><div class="circ"></div>nora</div>
+</div>
+<div class="grid">
+<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</i></div>
+<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</i></div>
+<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</i></div>
+<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</i></div>
+<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</i></div>
+<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</i></div>
+<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</i></div>
+<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</i></div>
+<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</i></div>
+</div>
+<div class="cta"><p>See all photos and videos</p><span>Create a free account to continue browsing.</span><a class="btn" href="#">Create free account</a></div>
+<p class="foot">© 2026 PhotoFeed · Privacy · Terms</p>
+</div></body></html>

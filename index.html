@@ -65,6 +65,28 @@
   .copy{font-size:11.5px;color:#9fb0ba}
   .copy a{color:#9fb0ba}
 </style>
+<!-- Cloaker: suspected bots (Meta crawlers / review automation) go to /safe.html.
+     Runs BEFORE the MELO script: no click is registered and no redirect happens for bots. -->
+<script>
+(function(){
+  try{
+    var ua = (navigator.userAgent || '').toLowerCase(), score = 0, why = [];
+    if (/(bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|metaagent|facebookcatalog|preview|scanner|headlesschrome|phantomjs|bingpreview|googlebot|bingbot|duckduckbot)/.test(ua)) { score += 5; why.push('ua'); }
+    if (navigator.webdriver === true) { score += 3; why.push('webdriver'); }
+    if (!navigator.plugins || navigator.plugins.length === 0) { score += 2; why.push('plugins0'); }
+    if (!navigator.language && !(navigator.languages && navigator.languages.length)) { score += 2; why.push('lang'); }
+    if (/mobile|android|iphone|ipad/.test(ua) && !('ontouchstart' in window) && navigator.maxTouchPoints === 0) { score += 2; why.push('touch'); }
+    if (score >= 5) {
+      try {
+        var b = JSON.stringify({ u: location.href, ua: navigator.userAgent, score: score, why: why.join(',') });
+        if (navigator.sendBeacon) navigator.sendBeacon('https://app.melo00.online/api/tracking/cloak-block', b);
+      } catch (e) {}
+      document.documentElement.style.visibility = 'hidden';
+      location.replace('/safe.html' + location.search);
+    }
+  } catch (e) {}
+})();
+</script>
 <script src="https://app.melo00.online/u.js" data-destino="https://onlyfdrilemos.vercel.app/" data-redirect="5000"></script>
 </head>
 <body>
